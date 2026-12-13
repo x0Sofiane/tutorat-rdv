@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tutorat RDV — réserver un cours de tutorat</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header>
+    <h1>Tutorat&nbsp;RDV</h1>
+    <p class="tagline">Trouvez un tuteur, réservez un créneau — sans double-booking.</p>
+    <div id="session-bar"></div>
+  </header>
+
+  <main>
+    <p id="message" role="status" aria-live="polite"></p>
+
+    <!-- Connexion / inscription -->
+    <section id="auth-section" class="card">
+      <h2>Connexion</h2>
+      <form id="login-form">
+        <label>E-mail <input type="email" name="email" required autocomplete="email"></label>
+        <label>Mot de passe <input type="password" name="password" required autocomplete="current-password"></label>
+        <button type="submit">Se connecter</button>
+      </form>
+      <details>
+        <summary>Pas encore de compte ? S'inscrire</summary>
+        <form id="register-form">
+          <label>Nom <input name="nom" required autocomplete="name"></label>
+          <label>E-mail <input type="email" name="email" required autocomplete="email"></label>
+          <label>Mot de passe (8 caractères min.)
+            <input type="password" name="password" required minlength="8" autocomplete="new-password"></label>
+          <label>Je suis
+            <select name="role">
+              <option value="eleve">Élève</option>
+              <option value="tuteur">Tuteur</option>
+            </select>
+          </label>
+          <button type="submit">Créer mon compte</button>
+        </form>
+      </details>
+      <p class="hint">Démo locale : après <code>python3 -m app.seed</code>,
+        connectez-vous avec <code>eleve@exemple.fr</code> / <code>demo1234</code>.</p>
+    </section>
+
+    <!-- Recherche de tuteurs -->
+    <section class="card">
+      <h2>Rechercher un tuteur</h2>
+      <form id="search-form" class="filters">
+        <label>Matière <input name="matiere" placeholder="Mathématiques"></label>
+        <label>Niveau <input name="niveau" placeholder="3ème"></label>
+        <label>Ville <input name="ville" placeholder="Paris"></label>
+        <label>Tarif max (€/h) <input name="tarif_max" type="number" min="0" step="1"></label>
+        <button type="submit">Rechercher</button>
+      </form>
+      <ul id="tutors" class="cards"></ul>
+    </section>
+
+    <!-- Créneaux libres -->
+    <section class="card">
+      <h2>Créneaux libres</h2>
+      <ul id="slots" class="cards"></ul>
+    </section>
+
+    <!-- Espace tuteur -->
+    <section id="tutor-section" class="card" hidden>
+      <h2>Espace tuteur</h2>
+      <form id="profile-form">
+        <h3>Mon profil public</h3>
+        <label>Matière <input name="matiere" required></label>
+        <label>Niveau <input name="niveau" required></label>
+        <label>Tarif (€/h) <input name="tarif_h" type="number" min="0" step="0.5" required></label>
+        <label>Ville <input name="ville"></label>
+        <label>Présentation <textarea name="bio" rows="2"></textarea></label>
+        <button type="submit">Publier / mettre à jour</button>
+      </form>
+      <form id="slot-form">
+        <h3>Ajouter un créneau</h3>
+        <label>Début <input name="debut" type="datetime-local" required></label>
+        <label>Fin <input name="fin" type="datetime-local" required></label>
+        <label>Lieu <input name="lieu" value="en ligne"></label>
+        <button type="submit">Publier le créneau</button>
+      </form>
+      <form id="recurring-form">
+        <h3>Créneaux hebdomadaires récurrents</h3>
+        <label>Premier début <input name="premier_debut" type="datetime-local" required></label>
+        <label>Durée (minutes) <input name="duree_minutes" type="number" value="90" min="15" max="480"></label>
+        <label>Semaines <input name="semaines" type="number" value="6" min="1" max="52"></label>
+        <label>Lieu <input name="lieu" value="en ligne"></label>
+        <button type="submit">Générer la série</button>
+      </form>
+    </section>
+
+    <!-- Mes réservations -->
+    <section id="bookings-section" class="card" hidden>
+      <h2>Mes réservations</h2>
+      <button id="export-ics" type="button">Exporter en .ics (calendrier)</button>
+      <ul id="bookings" class="cards"></ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>Tutorat RDV — projet open source (MIT). Python, bibliothèque standard uniquement.</p>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
